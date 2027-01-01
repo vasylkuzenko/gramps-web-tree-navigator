@@ -40,10 +40,6 @@
 
 ![Кількість поколінь і гілки подружжя](docs/screenshots/settings.jpg)
 
-## Встановлення
-
-Після появи плагіна в [каталозі Gramps Web](https://www.grampsweb.org/plugins/) власник дерева зможе вибрати **Налаштування → Плагіни → Navigator → Install** і ввімкнути **Show in menu**. Інші користувачі вмикають **Load** у своєму браузері. [Налаштування плагінів](https://www.grampsweb.org/administration/plugins/).
-
 <details>
 <summary>Робота з деревом</summary>
 

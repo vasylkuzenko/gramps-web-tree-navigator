@@ -40,10 +40,6 @@ Navigator is a Gramps Web plugin for quickly finding relatives, viewing their pr
 
 ![Generation limits and partner branches](docs/screenshots/settings.jpg)
 
-## Installation
-
-Once Navigator appears in the [Gramps Web catalogue](https://www.grampsweb.org/plugins/), the tree owner can select **Settings → Plugins → Navigator → Install** and enable **Show in menu**. Other users enable **Load** in their browser. See [plugin settings](https://www.grampsweb.org/administration/plugins/).
-
 <details>
 <summary>Using Navigator</summary>
 
