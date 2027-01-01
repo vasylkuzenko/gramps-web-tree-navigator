@@ -40,19 +40,6 @@ Navigator is a Gramps Web plugin for quickly finding relatives, viewing their pr
 
 ![Generation limits and partner branches](docs/screenshots/settings.jpg)
 
-<details>
-<summary>Using Navigator</summary>
-
-- Navigator opens on the home person. On a person’s page, the plugin section provides **Show in Navigator**.
-- An orange glow marks the focus. A dashed blue outline marks the selected card. **Back** restores the previous focus.
-- One descendant generation shows children. Two include grandchildren. Settings also control name order.
-- A blue line across the panel indicates edit mode. Save changes before switching records. Editing a shared record affects all its references.
-- To add a sibling, click the plus on a parent’s card and select **Child**. If the parent has several families, the standard dialog may create a new family. If linking fails, check whether the new person already exists before retrying.
-- The browser remembers the panel width. Double-click the divider to reset it. On phones, tap a card to show quick actions.
-- SVG exports contain names, dates and portraits. Check these details before sharing.
-
-</details>
-
 Requires plugin API 1.1. Tested with Gramps Web 26.12.2. Editors and previews depend on the Gramps Web version and user permissions.
 
 © 2026 Vasyl Kuzenko · [AGPL-3.0-or-later](LICENSE) · [Third-party credits and licenses](docs/THIRD-PARTY-NOTICES.txt)
