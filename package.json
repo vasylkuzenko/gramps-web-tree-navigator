@@ -1,0 +1,34 @@
+{
+  "name": "gramps-web-tree-navigator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "serve": "node serve.mjs",
+    "dev": "node serve.mjs & rollup -c -w",
+    "check": "gramps-web-plugin check",
+    "test": "vitest run",
+    "test:host": "vitest run --mode host"
+  },
+  "dependencies": {
+    "@gramps-web/plugin-sdk": "^0.1.1",
+    "@hpcc-js/wasm": "2.38.2",
+    "@mdi/js": "^7.4.47",
+    "d3-color": "3.1.1",
+    "d3-interpolate": "3.0.2",
+    "d3-selection": "3.0.1",
+    "d3-transition": "3.0.2",
+    "d3-zoom": "3.0.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@gramps-web/plugin-tools": "^0.3.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^1.0.0",
+    "happy-dom": "21.0.4",
+    "rollup": "^4.67.5",
+    "vitest": "5.1.0"
+  },
+  "version": "0.2.12",
+  "license": "AGPL-3.0-or-later"
+}
