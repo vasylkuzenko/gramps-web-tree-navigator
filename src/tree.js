@@ -88,7 +88,6 @@ export class TreeNavigator extends GrampsjsPluginMixin(LitElement) {
   }
   disconnectedCallback() {
     this.revision++
-    this.setFocusTitle(null)
     this._smallTouch.removeEventListener('change', this._syncLayout)
     this._observer.disconnect()
     cancelAnimationFrame(this._resizeFrame)
@@ -152,36 +151,7 @@ export class TreeNavigator extends GrampsjsPluginMixin(LitElement) {
     )
       this.load()
   }
-  // Gramps uses the registered view label in both the app bar and the menu.
-  // Override only the active locale, without changing the bundled dictionary.
-  setFocusTitle(person) {
-    const lang = this.appState.i18n?.lang || 'en'
-    const name = person && displayName(person)
-    const title =
-      name && name !== person.gramps_id && name !== '…'
-        ? this._('Navigator') + ' · ' + name
-        : ''
-    if (this.focusTitle === title && this.titleLang === lang) return
-    if (title || this.focusTitle) {
-      this.host.registerTranslations(
-        title
-          ? {
-              ...translations,
-              [lang]: {...translations[lang], Navigator: title},
-            }
-          : translations
-      )
-    }
-    this.focusTitle = title
-    this.titleLang = lang
-  }
   updated(changed) {
-    const person = this.layout?.root?.person
-    this.setFocusTitle(
-      this.isConnected && this.active && person?.gramps_id === this.grampsId
-        ? person
-        : null
-    )
     if (
       this.active &&
       !this.appState.path?.pageId3 &&
@@ -533,6 +503,11 @@ export class TreeNavigator extends GrampsjsPluginMixin(LitElement) {
     }
   }
   render() {
+    const person = this.layout?.root?.person
+    const name =
+      person && this.active && person.gramps_id === this.grampsId
+        ? displayName(person)
+        : ''
     return html`<div
         class="navigator"
         ?compact=${this.compact}
@@ -542,7 +517,12 @@ export class TreeNavigator extends GrampsjsPluginMixin(LitElement) {
         }}
       >
         <div class="chart" @keydown=${this.zoomKey}>
-          ${this.renderControls()}
+          <div class="toolbar">
+            ${this.renderControls()}
+            ${name && name !== person.gramps_id && name !== '…'
+              ? html`<span class="focus-name" title=${name}>${name}</span>`
+              : ''}
+          </div>
           <div
             id="container"
             tabindex="0"
@@ -761,10 +741,25 @@ export class TreeNavigator extends GrampsjsPluginMixin(LitElement) {
           min-height: 0;
           container-type: inline-size;
         }
+        .toolbar,
         #controls,
         .settings label {
           display: flex;
           align-items: center;
+        }
+        .focus-name {
+          margin: 8px 12px 0 0;
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--md-sys-color-on-surface-variant);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        @container (max-width: 500px) {
+          .focus-name {
+            display: none;
+          }
         }
         #controls {
           flex: none;

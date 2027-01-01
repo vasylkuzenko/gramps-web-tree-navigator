@@ -17,7 +17,7 @@ beforeAll(async () => {
 afterEach(() => document.body.replaceChildren())
 afterAll(() => unregisterPlugin(manifest.key))
 
-it('shows the focus in the menu and app bar, independently of the selection', async () => {
+it('shows the focus beside the controls and keeps the menu and app bar stable', async () => {
   const menu = document.createElement('grampsjs-main-menu')
   const bar = document.createElement('grampsjs-app-bar')
   const view = document.createElement('tree-navigator-view')
@@ -58,33 +58,38 @@ it('shows the focus in the menu and app bar, independently of the selection', as
     menu.shadowRoot
       .querySelector('a[href="/plugin/tree-navigator/browse"]')
       ?.getAttribute('aria-label')
-  const expectLabels = expected => {
+  const expectLabels = (expected, focus) => {
+    const name = view.shadowRoot.querySelector('.toolbar .focus-name')
+    expect(name?.textContent).toBe(focus)
+    expect(name?.title).toBe(focus)
     expect(title()).toBe(expected)
     expect(menuLabel()).toBe(expected)
   }
-  await vi.waitFor(() => expectLabels('Навігатор · Ada Hill'))
+  await vi.waitFor(() => expectLabels('Навігатор', 'Ada Hill'))
   expect(view.shadowRoot.querySelector('#controls').textContent).not.toContain(
     'Ada Hill'
   )
   view.select(people[1])
   await view.updateComplete
   await Promise.all([bar.updateComplete, menu.updateComplete])
-  expectLabels('Навігатор · Ada Hill')
+  expectLabels('Навігатор', 'Ada Hill')
   view.focusPerson(people[1])
-  await vi.waitFor(() => expectLabels('Навігатор · Sam Cole'))
+  await vi.waitFor(() => expectLabels('Навігатор', 'Sam Cole'))
   const english = {
     ...state,
     path: {...state.path, pageId3: 'I2'},
     i18n: {lang: 'en', strings: {}},
   }
   for (const component of [menu, bar, view]) component.appState = english
-  await vi.waitFor(() => expectLabels('Navigator · Sam Cole'))
+  await vi.waitFor(() => expectLabels('Navigator', 'Sam Cole'))
   view.active = false
   await vi.waitFor(() => expectLabels('Navigator'))
   view.active = true
-  await vi.waitFor(() => expectLabels('Navigator · Sam Cole'))
+  await vi.waitFor(() => expectLabels('Navigator', 'Sam Cole'))
   view.remove()
-  await vi.waitFor(() => expectLabels('Navigator'))
+  await Promise.all([bar.updateComplete, menu.updateComplete])
+  expect(title()).toBe('Navigator')
+  expect(menuLabel()).toBe('Navigator')
 })
 
 it('opens the Gramps picker from both plus buttons even for multiple families', async () => {
